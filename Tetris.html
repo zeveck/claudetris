@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 10px;
+            background: #222;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .game-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        canvas {
+            border: 2px solid #fff;
+            background: #000;
+        }
+        
+        .info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+        }
+        
+        .info-box {
+            background: #333;
+            padding: 10px;
+            border-radius: 6px;
+            min-width: 120px;
+        }
+        
+        .score-display {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b35;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        
+        .controls {
+            background: #444;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        
+        @media (min-width: 769px) {
+            .arrow-button {
+                width: 52px;
+                height: 52px;
+                font-size: 24px;
+            }
+            
+            .left-arrow {
+                left: -70px;
+                top: 25%;
+            }
+            
+            .right-arrow {
+                right: -70px;
+                top: 25%;
+            }
+            
+            .rotate-button {
+                width: 52px;
+                height: 52px;
+                font-size: 24px;
+            }
+            
+            .rotate-left {
+                left: -70px;
+                top: 45%;
+            }
+            
+            .rotate-right {
+                right: -70px;
+                top: 45%;
+            }
+            
+            .drop-button {
+                width: 52px;
+                height: 52px;
+                font-size: 24px;
+            }
+            
+            .drop-left {
+                left: -70px;
+                top: 65%;
+            }
+            
+            .drop-right {
+                right: -70px;
+                top: 65%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+            
+            .game-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .info-panel {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+                font-size: 12px;
+            }
+            
+            .info-box {
+                padding: 8px;
+                min-width: 100px;
+                text-align: center;
+            }
+            
+            .controls {
+                padding: 8px;
+                font-size: 10px;
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .controls div {
+                display: inline-block;
+                margin: 2px 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 2px;
+            }
+            
+            .game-container {
+                gap: 8px;
+            }
+            
+            .info-panel {
+                font-size: 11px;
+                gap: 6px;
+            }
+            
+            .info-box {
+                padding: 6px;
+                min-width: 70px;
+                font-size: 10px;
+            }
+            
+            .controls {
+                font-size: 8px;
+                padding: 4px;
+            }
+            
+            .controls h3 {
+                font-size: 10px;
+                margin-bottom: 4px;
+            }
+            
+            #tetris {
+                width: 240px;
+                height: 440px;
+            }
+            
+            #next {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .game-over {
+                padding: 15px;
+                font-size: 14px;
+            }
+            
+            .game-over h2 {
+                font-size: 18px;
+                margin: 0 0 10px 0;
+            }
+            
+            button {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            #tetris {
+                width: 216px;
+                height: 396px;
+            }
+            
+            .info-box {
+                font-size: 9px;
+                padding: 4px;
+                min-width: 60px;
+            }
+            
+            .controls {
+                font-size: 7px;
+            }
+        }
+        
+        .controls h3 {
+            margin-top: 0;
+            color: #ff6b35;
+        }
+        
+        .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #ff6b35;
+            display: none;
+            max-width: 90vw;
+            box-sizing: border-box;
+        }
+        
+        button {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        button:hover {
+            background: #e55a2b;
+        }
+        
+        .arrow-button {
+            position: absolute;
+            transform: translateY(-50%);
+            background: rgba(255, 107, 53, 0.8);
+            color: white;
+            border: none;
+            padding: 18px 14px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s, transform 0.1s;
+            z-index: 10;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .arrow-button:hover {
+            background: rgba(255, 107, 53, 1);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        }
+        
+        .arrow-button:active {
+            transform: translateY(-50%) scale(0.95);
+            background: rgba(229, 90, 43, 1);
+        }
+        
+        .left-arrow {
+            left: -60px;
+            top: 25%;
+        }
+        
+        .right-arrow {
+            right: -60px;
+            top: 25%;
+        }
+        
+        .rotate-button {
+            position: absolute;
+            background: rgba(76, 175, 80, 0.8);
+            color: white;
+            border: none;
+            padding: 18px 14px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s, transform 0.1s;
+            z-index: 10;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .rotate-button:hover {
+            background: rgba(76, 175, 80, 1);
+            transform: scale(1.1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        }
+        
+        .rotate-button:active {
+            transform: scale(0.95);
+            background: rgba(56, 142, 60, 1);
+        }
+        
+        .rotate-left {
+            left: -60px;
+            top: 45%;
+            transform: translateY(-50%);
+        }
+        
+        .rotate-right {
+            right: -60px;
+            top: 45%;
+            transform: translateY(-50%);
+        }
+        
+        .drop-button {
+            position: absolute;
+            background: rgba(255, 193, 7, 0.8);
+            color: white;
+            border: none;
+            padding: 18px 14px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s, transform 0.1s;
+            z-index: 10;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .drop-button:hover {
+            background: rgba(255, 193, 7, 1);
+            transform: scale(1.1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        }
+        
+        .drop-button:active {
+            transform: scale(0.95);
+            background: rgba(255, 152, 0, 1);
+        }
+        
+        .drop-left {
+            left: -60px;
+            top: 65%;
+            transform: translateY(-50%);
+        }
+        
+        .drop-right {
+            right: -60px;
+            top: 65%;
+            transform: translateY(-50%);
+        }
+        
+        @media (max-width: 480px) {
+            .arrow-button {
+                padding: 14px 10px;
+                font-size: 18px;
+                width: 42px;
+                height: 42px;
+                top: 45%;
+            }
+            
+            .left-arrow {
+                left: -55px;
+                top: 25%;
+            }
+            
+            .right-arrow {
+                right: -55px;
+                top: 25%;
+            }
+            
+            .rotate-button {
+                padding: 14px 10px;
+                font-size: 18px;
+                width: 42px;
+                height: 42px;
+            }
+            
+            .rotate-left {
+                left: -50px;
+                top: 45%;
+                transform: translateY(-50%);
+            }
+            
+            .rotate-right {
+                right: -50px;
+                top: 45%;
+                transform: translateY(-50%);
+            }
+            
+            .drop-button {
+                padding: 14px 10px;
+                font-size: 18px;
+                width: 42px;
+                height: 42px;
+            }
+            
+            .drop-left {
+                left: -50px;
+                top: 65%;
+                transform: translateY(-50%);
+            }
+            
+            .drop-right {
+                right: -50px;
+                top: 65%;
+                transform: translateY(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div style="position: relative; display: inline-block;">
+            <button id="leftArrow" class="arrow-button left-arrow">‹</button>
+            <canvas id="tetris" width="300" height="550"></canvas>
+            <button id="rightArrow" class="arrow-button right-arrow">›</button>
+            <button id="rotateLeft" class="rotate-button rotate-left">↺</button>
+            <button id="rotateRight" class="rotate-button rotate-right">↻</button>
+            <button id="dropLeft" class="drop-button drop-left">↓</button>
+            <button id="dropRight" class="drop-button drop-right">↓</button>
+        </div>
+        <div class="info-panel">
+            <div class="info-box">
+                <div>Score: <span id="score" class="score-display">0</span></div>
+                <div>Lines: <span id="lines">0</span></div>
+                <div>Level: <span id="level">1</span></div>
+            </div>
+            <div class="info-box">
+                <div>Next Piece:</div>
+                <canvas id="next" width="100" height="100"></canvas>
+            </div>
+            <div class="controls">
+                <h3>Controls</h3>
+                <div>← → Move</div>
+                <div>↓ Soft Drop</div>
+                <div>↑ Q E Rotate</div>
+                <div>Space Hard Drop</div>
+                <div>P Pause</div>
+                <div>R Restart</div>
+                <div style="margin-top: 8px; color: #ff6b35;">Touch:</div>
+                <div>1 Tap: Rotate Right</div>
+                <div>2 Tap: Flip Left</div>
+                <div>Hold: Fast Drop</div>
+                <div>Slide ← →: Continuous Move</div>
+                <div style="margin-top: 4px; font-size: 10px; color: #ccc;">Slide back & forth without lifting finger</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="gameOver" class="game-over">
+        <h2>Game Over!</h2>
+        <div>Final Score: <span id="finalScore">0</span></div>
+        <div>Lines Cleared: <span id="finalLines">0</span></div>
+        <button onclick="restartGame()">Play Again</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('tetris');
+        const ctx = canvas.getContext('2d');
+        const nextCanvas = document.getElementById('next');
+        const nextCtx = nextCanvas.getContext('2d');
+        
+        const BOARD_WIDTH = 12;
+        const BOARD_HEIGHT = 22;
+        const BLOCK_SIZE = 25;
+        
+        let board = Array(BOARD_HEIGHT).fill().map(() => Array(BOARD_WIDTH).fill(0));
+        let score = 0;
+        let lines = 0;
+        let level = 1;
+        let dropCounter = 0;
+        let dropInterval = 1000;
+        let lastTime = 0;
+        let gameRunning = true;
+        let paused = false;
+        
+        // Touch control variables
+        let touchStartTime = 0;
+        let touchTimeout = null;
+        let isLongPress = false;
+        let fastDropInterval = null;
+        let pieceSpawnTime = 0; // Track when current piece was spawned
+        const NEW_PIECE_PROTECTION_TIME = 500; // 500ms protection for new pieces
+        
+        // Enhanced continuous sliding detection variables
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchCurrentX = 0;
+        let touchCurrentY = 0;
+        let lastTouchX = 0;
+        let isSlideActive = false;
+        let slideDirection = 0; // -1 for left, 1 for right, 0 for stationary
+        let lastSlideDirection = 0;
+        let slideInterval = null;
+        let lastSlideTime = 0;
+        let slideVelocity = 0;
+        let touchMoveHistory = []; // Track recent touch positions for velocity calculation
+        let lastPiecePosition = 0; // Track piece position to avoid redundant moves
+        
+        // Two-finger touch detection
+        let twoFingerTapStartTime = 0;
+        let isTwoFingerTap = false;
+        
+        const SLIDE_ACTIVATION_THRESHOLD = 10; // Minimum distance to activate sliding (more responsive)
+        const SLIDE_DIRECTION_THRESHOLD = 15; // Distance needed to change direction (more responsive)
+        const MIN_SLIDE_SPEED = 90; // Base speed for continuous movement (ms) - faster
+        const MAX_SLIDE_SPEED = 35; // Maximum speed for continuous movement (ms) - faster
+        const VELOCITY_CALCULATION_WINDOW = 5; // Number of recent touch points for velocity
+        const SLIDE_ACCELERATION_FACTOR = 80; // How much velocity affects speed
+        
+        const pieces = [
+            // I piece
+            [
+                [0,0,0,0],
+                [1,1,1,1],
+                [0,0,0,0],
+                [0,0,0,0]
+            ],
+            // O piece
+            [
+                [2,2],
+                [2,2]
+            ],
+            // T piece
+            [
+                [0,3,0],
+                [3,3,3],
+                [0,0,0]
+            ],
+            // S piece
+            [
+                [0,4,4],
+                [4,4,0],
+                [0,0,0]
+            ],
+            // Z piece
+            [
+                [5,5,0],
+                [0,5,5],
+                [0,0,0]
+            ],
+            // J piece
+            [
+                [6,0,0],
+                [6,6,6],
+                [0,0,0]
+            ],
+            // L piece
+            [
+                [0,0,7],
+                [7,7,7],
+                [0,0,0]
+            ]
+        ];
+        
+        const colors = [
+            null,
+            '#00ffff', // I - bright cyan
+            '#ffff00', // O - bright yellow
+            '#ff00ff', // T - bright magenta
+            '#00ff00', // S - bright green
+            '#ff0000', // Z - bright red
+            '#4169e1', // J - royal blue
+            '#ff8c00'  // L - dark orange
+        ];
+        
+        // Gradient colors for special effects
+        const gradientColors = [
+            null,
+            ['#00ffff', '#00bfff'], // I - cyan to deep sky blue
+            ['#ffff00', '#ffd700'], // O - yellow to gold
+            ['#ff00ff', '#8a2be2'], // T - magenta to blue violet
+            ['#00ff00', '#32cd32'], // S - lime to lime green
+            ['#ff0000', '#dc143c'], // Z - red to crimson
+            ['#4169e1', '#191970'], // J - royal blue to midnight blue
+            ['#ff8c00', '#ff4500']  // L - dark orange to orange red
+        ];
+        
+        // Particle system for effects
+        let particles = [];
+        let lineFlashTimer = 0;
+        let lineFlashRows = [];
+        let tetrisFlashTimer = 0;
+        let isTetrisEffect = false;
+        
+        class Particle {
+            constructor(x, y, color, type = 'spark') {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 8;
+                this.vy = (Math.random() - 0.5) * 8 - 2;
+                this.color = color;
+                this.life = 1.0;
+                this.decay = Math.random() * 0.02 + 0.01;
+                this.size = Math.random() * 3 + 2;
+                this.type = type;
+            }
+            
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.2; // gravity
+                this.vx *= 0.98; // air resistance
+                this.life -= this.decay;
+                this.size *= 0.99;
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.life;
+                ctx.fillStyle = this.color;
+                
+                if (this.type === 'star') {
+                    this.drawStar();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                ctx.restore();
+            }
+            
+            drawStar() {
+                ctx.beginPath();
+                const spikes = 5;
+                const outerRadius = this.size;
+                const innerRadius = this.size * 0.4;
+                let rot = Math.PI / 2 * 3;
+                const step = Math.PI / spikes;
+                
+                ctx.moveTo(this.x, this.y - outerRadius);
+                
+                for (let i = 0; i < spikes; i++) {
+                    ctx.lineTo(this.x + Math.cos(rot) * outerRadius, this.y + Math.sin(rot) * outerRadius);
+                    rot += step;
+                    ctx.lineTo(this.x + Math.cos(rot) * innerRadius, this.y + Math.sin(rot) * innerRadius);
+                    rot += step;
+                }
+                
+                ctx.lineTo(this.x, this.y - outerRadius);
+                ctx.closePath();
+                ctx.fill();
+            }
+            
+            isDead() {
+                return this.life <= 0 || this.size <= 0.5;
+            }
+        }
+        
+        class Piece {
+            constructor(shape, x = 3, y = 0) {
+                this.shape = shape;
+                this.x = x;
+                this.y = y;
+            }
+            
+            rotate(clockwise = true) {
+                const rotated = clockwise 
+                    ? this.shape[0].map((_, i) => this.shape.map(row => row[i]).reverse())
+                    : this.shape[0].map((_, i) => this.shape.map(row => row[row.length - 1 - i]));
+                const oldShape = this.shape;
+                this.shape = rotated;
+                
+                if (this.collides()) {
+                    // Try wall kicks
+                    const kicks = [
+                        [1, 0], [-1, 0], [0, -1], [1, -1], [-1, -1],
+                        [2, 0], [-2, 0], [0, -2]
+                    ];
+                    
+                    let kicked = false;
+                    for (let [dx, dy] of kicks) {
+                        this.x += dx;
+                        this.y += dy;
+                        if (!this.collides()) {
+                            kicked = true;
+                            break;
+                        }
+                        this.x -= dx;
+                        this.y -= dy;
+                    }
+                    
+                    if (!kicked) {
+                        this.shape = oldShape;
+                    }
+                }
+            }
+            
+            move(dx, dy) {
+                this.x += dx;
+                this.y += dy;
+                
+                if (this.collides()) {
+                    this.x -= dx;
+                    this.y -= dy;
+                    return false;
+                }
+                return true;
+            }
+            
+            collides() {
+                for (let y = 0; y < this.shape.length; y++) {
+                    for (let x = 0; x < this.shape[y].length; x++) {
+                        if (this.shape[y][x] !== 0) {
+                            const newX = this.x + x;
+                            const newY = this.y + y;
+                            
+                            if (newX < 0 || newX >= BOARD_WIDTH || 
+                                newY >= BOARD_HEIGHT ||
+                                (newY >= 0 && board[newY][newX] !== 0)) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            }
+        }
+        
+        let currentPiece = new Piece(pieces[Math.floor(Math.random() * pieces.length)], 4);
+        let nextPiece = new Piece(pieces[Math.floor(Math.random() * pieces.length)]);
+        pieceSpawnTime = Date.now(); // Initialize spawn time for initial piece
+        
+        // Audio context for sound effects
+        let audioContext;
+        let isAudioInitialized = false;
+        
+        function initAudio() {
+            if (!isAudioInitialized && !audioContext) {
+                try {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    isAudioInitialized = true;
+                } catch (e) {
+                    console.log('Web Audio API not supported');
+                }
+            }
+        }
+        
+        function playSound(frequency, duration, type = 'sine', volume = 0.3) {
+            if (!audioContext || !isAudioInitialized) return;
+            
+            try {
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+                
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+                oscillator.type = type;
+                
+                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(volume, audioContext.currentTime + 0.01);
+                gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + duration);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + duration);
+            } catch (e) {
+                console.log('Error playing sound:', e);
+            }
+        }
+        
+        function playLineClearSound() {
+            // Pleasant ascending chord
+            playSound(523.25, 0.15, 'triangle', 0.2); // C5
+            setTimeout(() => playSound(659.25, 0.15, 'triangle', 0.2), 50); // E5
+            setTimeout(() => playSound(783.99, 0.2, 'triangle', 0.25), 100); // G5
+        }
+        
+        function playTetrisSound() {
+            // Exciting fanfare sequence
+            const notes = [
+                [523.25, 0.1], // C5
+                [659.25, 0.1], // E5
+                [783.99, 0.1], // G5
+                [1046.5, 0.15], // C6
+                [1174.7, 0.15], // D6
+                [1318.5, 0.2], // E6
+            ];
+            
+            notes.forEach(([freq, duration], index) => {
+                setTimeout(() => {
+                    playSound(freq, duration, 'triangle', 0.3);
+                    // Add harmony
+                    playSound(freq * 0.5, duration, 'sine', 0.15);
+                }, index * 80);
+            });
+            
+            // Final flourish
+            setTimeout(() => {
+                playSound(1568, 0.3, 'square', 0.4);
+                playSound(784, 0.3, 'triangle', 0.3);
+            }, notes.length * 80);
+        }
+        
+        function playDropSound() {
+            // Subtle drop sound
+            playSound(220, 0.05, 'triangle', 0.1);
+        }
+        
+        function drawBlock(x, y, color, context = ctx, isFlashing = false, flashIntensity = 0) {
+            if (color) {
+                const blockX = x * BLOCK_SIZE;
+                const blockY = y * BLOCK_SIZE;
+                
+                if (isFlashing && flashIntensity > 0) {
+                    // Create flashing effect with white overlay
+                    context.save();
+                    context.fillStyle = color;
+                    context.fillRect(blockX, blockY, BLOCK_SIZE, BLOCK_SIZE);
+                    
+                    context.globalAlpha = flashIntensity;
+                    context.fillStyle = '#ffffff';
+                    context.fillRect(blockX, blockY, BLOCK_SIZE, BLOCK_SIZE);
+                    context.restore();
+                } else {
+                    // Enhanced gradient rendering for normal blocks
+                    const colorIndex = colors.indexOf(color);
+                    if (colorIndex > 0 && gradientColors[colorIndex]) {
+                        const gradient = context.createLinearGradient(
+                            blockX, blockY, blockX + BLOCK_SIZE, blockY + BLOCK_SIZE
+                        );
+                        gradient.addColorStop(0, gradientColors[colorIndex][0]);
+                        gradient.addColorStop(1, gradientColors[colorIndex][1]);
+                        context.fillStyle = gradient;
+                    } else {
+                        context.fillStyle = color;
+                    }
+                    context.fillRect(blockX, blockY, BLOCK_SIZE, BLOCK_SIZE);
+                    
+                    // Add subtle highlight
+                    context.save();
+                    context.globalAlpha = 0.3;
+                    context.fillStyle = '#ffffff';
+                    context.fillRect(blockX + 1, blockY + 1, BLOCK_SIZE - 8, BLOCK_SIZE - 8);
+                    context.restore();
+                }
+                
+                // Enhanced border
+                context.strokeStyle = isFlashing ? '#ffffff' : '#222';
+                context.lineWidth = isFlashing ? 2 : 1;
+                context.strokeRect(blockX, blockY, BLOCK_SIZE, BLOCK_SIZE);
+            }
+        }
+        
+        function drawBoard() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Calculate flash intensity for line clearing effects
+            let flashIntensity = 0;
+            if (lineFlashTimer > 0) {
+                flashIntensity = Math.sin(lineFlashTimer * 0.5) * 0.7 + 0.3;
+            }
+            
+            // Special Tetris effect background
+            if (isTetrisEffect && tetrisFlashTimer > 0) {
+                ctx.save();
+                const tetrisIntensity = Math.sin(tetrisFlashTimer * 0.3) * 0.2 + 0.1;
+                ctx.globalAlpha = tetrisIntensity;
+                const gradient = ctx.createRadialGradient(
+                    canvas.width / 2, canvas.height / 2, 0,
+                    canvas.width / 2, canvas.height / 2, canvas.width
+                );
+                gradient.addColorStop(0, '#ff00ff');
+                gradient.addColorStop(1, '#4169e1');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.restore();
+            }
+            
+            for (let y = 0; y < BOARD_HEIGHT; y++) {
+                for (let x = 0; x < BOARD_WIDTH; x++) {
+                    const isFlashingRow = lineFlashRows.includes(y);
+                    drawBlock(x, y, colors[board[y][x]], ctx, isFlashingRow, flashIntensity);
+                }
+            }
+            
+            // Update and draw particles
+            updateParticles();
+            drawParticles();
+        }
+        
+        function updateParticles() {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                if (particles[i].isDead()) {
+                    particles.splice(i, 1);
+                }
+            }
+        }
+        
+        function drawParticles() {
+            particles.forEach(particle => particle.draw());
+        }
+        
+        function createLineParticles(rowY, isTetris = false) {
+            for (let x = 0; x < BOARD_WIDTH; x++) {
+                if (board[rowY][x] !== 0) {
+                    const color = colors[board[rowY][x]];
+                    const particleCount = isTetris ? 8 : 4;
+                    
+                    for (let i = 0; i < particleCount; i++) {
+                        const particleX = x * BLOCK_SIZE + BLOCK_SIZE / 2 + (Math.random() - 0.5) * BLOCK_SIZE;
+                        const particleY = rowY * BLOCK_SIZE + BLOCK_SIZE / 2 + (Math.random() - 0.5) * BLOCK_SIZE;
+                        const particleType = isTetris && Math.random() < 0.3 ? 'star' : 'spark';
+                        particles.push(new Particle(particleX, particleY, color, particleType));
+                    }
+                }
+            }
+            
+            // Add extra sparkle effects for Tetris
+            if (isTetris) {
+                for (let i = 0; i < 20; i++) {
+                    const sparkleX = Math.random() * canvas.width;
+                    const sparkleY = rowY * BLOCK_SIZE + (Math.random() - 0.5) * BLOCK_SIZE * 2;
+                    const sparkleColors = ['#ffff00', '#ff00ff', '#00ffff', '#ffffff'];
+                    const sparkleColor = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+                    particles.push(new Particle(sparkleX, sparkleY, sparkleColor, 'star'));
+                }
+            }
+        }
+        
+        function drawPiece(piece, context = ctx, offsetX = 0, offsetY = 0) {
+            for (let y = 0; y < piece.shape.length; y++) {
+                for (let x = 0; x < piece.shape[y].length; x++) {
+                    if (piece.shape[y][x] !== 0) {
+                        drawBlock(
+                            piece.x + x + offsetX, 
+                            piece.y + y + offsetY, 
+                            colors[piece.shape[y][x]], 
+                            context
+                        );
+                    }
+                }
+            }
+        }
+        
+        function drawNext() {
+            nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
+            const tempPiece = new Piece(nextPiece.shape, 0, 0);
+            
+            const pieceWidth = tempPiece.shape[0].length;
+            const pieceHeight = tempPiece.shape.length;
+            const offsetX = (4 - pieceWidth) / 2;
+            const offsetY = (4 - pieceHeight) / 2;
+            
+            for (let y = 0; y < tempPiece.shape.length; y++) {
+                for (let x = 0; x < tempPiece.shape[y].length; x++) {
+                    if (tempPiece.shape[y][x] !== 0) {
+                        drawBlock(
+                            x + offsetX,
+                            y + offsetY,
+                            colors[tempPiece.shape[y][x]],
+                            nextCtx
+                        );
+                    }
+                }
+            }
+        }
+        
+        function placePiece() {
+            // Initialize audio on first piece placement
+            if (!isAudioInitialized) {
+                initAudio();
+            }
+            
+            // Play landing sound immediately
+            setTimeout(() => playDropSound(), 0);
+            
+            for (let y = 0; y < currentPiece.shape.length; y++) {
+                for (let x = 0; x < currentPiece.shape[y].length; x++) {
+                    if (currentPiece.shape[y][x] !== 0) {
+                        const boardY = currentPiece.y + y;
+                        const boardX = currentPiece.x + x;
+                        
+                        if (boardY >= 0) {
+                            board[boardY][boardX] = currentPiece.shape[y][x];
+                        } else {
+                            gameOver();
+                            return;
+                        }
+                    }
+                }
+            }
+            
+            clearLines();
+            spawnNewPiece();
+        }
+        
+        function clearLines() {
+            let linesCleared = 0;
+            let clearedRows = [];
+            
+            // First, identify which rows to clear
+            for (let y = BOARD_HEIGHT - 1; y >= 0; y--) {
+                if (board[y].every(cell => cell !== 0)) {
+                    clearedRows.push(y);
+                }
+            }
+            
+            if (clearedRows.length > 0) {
+                // Initialize audio on first interaction
+                initAudio();
+                
+                // Create particles for cleared lines
+                clearedRows.forEach(row => {
+                    createLineParticles(row, clearedRows.length === 4);
+                });
+                
+                // Set up visual effects
+                lineFlashRows = [...clearedRows];
+                lineFlashTimer = 30;
+                
+                if (clearedRows.length === 4) {
+                    isTetrisEffect = true;
+                    tetrisFlashTimer = 60;
+                    playTetrisSound();
+                } else {
+                    playLineClearSound();
+                }
+                
+                // Clear the lines with animation delay
+                setTimeout(() => {
+                    clearedRows.forEach(() => {
+                        for (let y = BOARD_HEIGHT - 1; y >= 0; y--) {
+                            if (board[y].every(cell => cell !== 0)) {
+                                board.splice(y, 1);
+                                board.unshift(Array(BOARD_WIDTH).fill(0));
+                                linesCleared++;
+                                y++;
+                                break;
+                            }
+                        }
+                    });
+                    
+                    lines += linesCleared;
+                    score += [0, 40, 100, 300, 1200][linesCleared] * level;
+                    level = Math.floor(lines / 10) + 1;
+                    dropInterval = Math.max(50, 1000 - (level - 1) * 50);
+                    updateUI();
+                    
+                    // Clear flash effects
+                    lineFlashRows = [];
+                }, 200);
+            }
+        }
+        
+        function spawnNewPiece() {
+            currentPiece = nextPiece;
+            nextPiece = new Piece(pieces[Math.floor(Math.random() * pieces.length)]);
+            currentPiece.x = 4; // Center pieces on the wider board
+            currentPiece.y = 0;
+            pieceSpawnTime = Date.now(); // Record spawn time for protection
+            
+            if (currentPiece.collides()) {
+                gameOver();
+            }
+        }
+        
+        function gameOver() {
+            gameRunning = false;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('finalLines').textContent = lines;
+            document.getElementById('gameOver').style.display = 'block';
+        }
+        
+        function restartGame() {
+            board = Array(BOARD_HEIGHT).fill().map(() => Array(BOARD_WIDTH).fill(0));
+            score = 0;
+            lines = 0;
+            level = 1;
+            dropCounter = 0;
+            dropInterval = 1000;
+            gameRunning = true;
+            paused = false;
+            
+            // Clean up touch controls
+            stopFastDrop();
+            stopContinuousSlide();
+            if (touchTimeout) {
+                clearTimeout(touchTimeout);
+                touchTimeout = null;
+            }
+            isLongPress = false;
+            isSlideActive = false;
+            slideDirection = 0;
+            lastSlideDirection = 0;
+            slideVelocity = 0;
+            touchMoveHistory = [];
+            touchStartX = 0;
+            touchStartY = 0;
+            touchCurrentX = 0;
+            touchCurrentY = 0;
+            lastTouchX = 0;
+            lastPiecePosition = 0;
+            
+            currentPiece = new Piece(pieces[Math.floor(Math.random() * pieces.length)], 4);
+            nextPiece = new Piece(pieces[Math.floor(Math.random() * pieces.length)]);
+            pieceSpawnTime = Date.now(); // Initialize spawn time for first piece
+            
+            document.getElementById('gameOver').style.display = 'none';
+            updateUI();
+            gameLoop();
+        }
+        
+        function updateUI() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('lines').textContent = lines;
+            document.getElementById('level').textContent = level;
+        }
+        
+        function hardDrop() {
+            while (currentPiece.move(0, 1)) {
+                score += 2;
+            }
+            placePiece();
+        }
+        
+        function gameLoop(time = 0) {
+            if (!gameRunning) return;
+            
+            const deltaTime = time - lastTime;
+            lastTime = time;
+            
+            if (!paused) {
+                dropCounter += deltaTime;
+                
+                // Update flash timers
+                if (lineFlashTimer > 0) {
+                    lineFlashTimer--;
+                }
+                
+                if (tetrisFlashTimer > 0) {
+                    tetrisFlashTimer--;
+                    if (tetrisFlashTimer <= 0) {
+                        isTetrisEffect = false;
+                    }
+                }
+                
+                if (dropCounter > dropInterval) {
+                    if (!currentPiece.move(0, 1)) {
+                        placePiece();
+                    }
+                    dropCounter = 0;
+                }
+                
+                drawBoard();
+                drawPiece(currentPiece);
+                drawNext();
+                updateUI();
+            }
+            
+            requestAnimationFrame(gameLoop);
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            // Initialize audio on first user interaction
+            initAudio();
+            
+            if (!gameRunning || paused) {
+                if (e.key === 'p' || e.key === 'P') {
+                    paused = !paused;
+                }
+                if (e.key === 'r' || e.key === 'R') {
+                    restartGame();
+                }
+                return;
+            }
+            
+            switch(e.key) {
+                case 'ArrowLeft':
+                    currentPiece.move(-1, 0);
+                    break;
+                case 'ArrowRight':
+                    currentPiece.move(1, 0);
+                    break;
+                case 'ArrowDown':
+                    if (currentPiece.move(0, 1)) {
+                        score += 1;
+                    }
+                    break;
+                case 'ArrowUp':
+                    currentPiece.rotate();
+                    break;
+                case 'q':
+                case 'Q':
+                    currentPiece.rotate(false); // Counter-clockwise
+                    break;
+                case 'e':
+                case 'E':
+                    currentPiece.rotate(true); // Clockwise
+                    break;
+                case ' ':
+                    e.preventDefault();
+                    hardDrop();
+                    break;
+                case 'p':
+                case 'P':
+                    paused = !paused;
+                    break;
+                case 'r':
+                case 'R':
+                    restartGame();
+                    break;
+            }
+        });
+        
+        // Touch event handlers
+        function startFastDrop() {
+            if (!gameRunning || paused) return;
+            
+            fastDropInterval = setInterval(() => {
+                if (gameRunning && !paused) {
+                    if (currentPiece.move(0, 1)) {
+                        score += 1;
+                    }
+                }
+            }, 50); // Fast drop speed
+        }
+        
+        function stopFastDrop() {
+            if (fastDropInterval) {
+                clearInterval(fastDropInterval);
+                fastDropInterval = null;
+            }
+        }
+        
+        // Prevent default touch behaviors on canvas
+        canvas.style.touchAction = 'none';
+        
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            
+            // Initialize audio on first user interaction
+            initAudio();
+            
+            if (!gameRunning || paused) return;
+            
+            touchStartTime = Date.now();
+            isLongPress = false;
+            isSlideActive = false;
+            isTwoFingerTap = false;
+            
+            // Reset sliding state
+            slideDirection = 0;
+            lastSlideDirection = 0;
+            slideVelocity = 0;
+            touchMoveHistory = [];
+            
+            // Check for two-finger tap
+            if (e.touches.length === 2) {
+                twoFingerTapStartTime = Date.now();
+                isTwoFingerTap = true;
+                return; // Don't process single-touch logic for two-finger gestures
+            }
+            
+            // Capture initial touch coordinates for single touch
+            const touch = e.touches[0];
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+            touchCurrentX = touchStartX;
+            touchCurrentY = touchStartY;
+            lastTouchX = touchStartX;
+            
+            // Set up long press detection only if no sliding is detected
+            touchTimeout = setTimeout(() => {
+                // Only trigger long press if no sliding was detected
+                if (!isSlideActive) {
+                    // Check if piece is still in protection period
+                    const timeSinceSpawn = Date.now() - pieceSpawnTime;
+                    if (timeSinceSpawn < NEW_PIECE_PROTECTION_TIME) {
+                        return; // Don't allow long press on newly spawned pieces
+                    }
+                    
+                    isLongPress = true;
+                    startFastDrop();
+                    
+                    // Provide haptic feedback if available
+                    if (navigator.vibrate) {
+                        navigator.vibrate(50);
+                    }
+                }
+            }, 300); // 300ms for long press detection
+        });
+        
+        function startContinuousSlide(direction, speed) {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+            }
+            
+            isSlideActive = true;
+            slideDirection = direction;
+            lastPiecePosition = currentPiece.x; // Track current position
+            
+            slideInterval = setInterval(() => {
+                if (gameRunning && !paused && isSlideActive && slideDirection !== 0) {
+                    // Try to move the piece
+                    const moved = currentPiece.move(slideDirection, 0);
+                    
+                    if (moved) {
+                        lastPiecePosition = currentPiece.x;
+                        
+                        // Provide subtle haptic feedback for continuous movement
+                        if (navigator.vibrate) {
+                            navigator.vibrate(8);
+                        }
+                    }
+                    // Don't stop sliding if we hit a wall - user might slide back
+                }
+            }, speed);
+        }
+        
+        function stopContinuousSlide() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+                slideInterval = null;
+            }
+            isSlideActive = false;
+            slideDirection = 0;
+            lastSlideDirection = 0;
+            slideVelocity = 0;
+            touchMoveHistory = [];
+        }
+        
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            
+            if (!gameRunning || paused) return;
+            
+            // Ignore touchmove if it's a two-finger gesture
+            if (e.touches.length > 1 || isTwoFingerTap) {
+                return;
+            }
+            
+            const currentTime = Date.now();
+            const touch = e.touches[0];
+            
+            // Update current touch coordinates
+            lastTouchX = touchCurrentX;
+            touchCurrentX = touch.clientX;
+            touchCurrentY = touch.clientY;
+            
+            // Add to touch history for velocity calculation
+            touchMoveHistory.push({
+                x: touchCurrentX,
+                time: currentTime
+            });
+            
+            // Keep only recent history
+            if (touchMoveHistory.length > VELOCITY_CALCULATION_WINDOW) {
+                touchMoveHistory.shift();
+            }
+            
+            // Calculate current velocity if we have enough data points
+            if (touchMoveHistory.length >= 2) {
+                const recent = touchMoveHistory[touchMoveHistory.length - 1];
+                const previous = touchMoveHistory[0];
+                const timeDelta = recent.time - previous.time;
+                if (timeDelta > 0) {
+                    slideVelocity = Math.abs(recent.x - previous.x) / timeDelta;
+                }
+            }
+            
+            // Calculate movement from start position
+            const deltaX = touchCurrentX - touchStartX;
+            const deltaY = touchCurrentY - touchStartY;
+            const totalDistance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            
+            // Initial slide activation
+            if (totalDistance > SLIDE_ACTIVATION_THRESHOLD && !isSlideActive && !isLongPress) {
+                // Check if movement is primarily horizontal
+                if (Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+                    // Cancel long press detection since this is a slide
+                    if (touchTimeout) {
+                        clearTimeout(touchTimeout);
+                        touchTimeout = null;
+                    }
+                    
+                    // Determine initial direction
+                    const direction = deltaX > 0 ? 1 : -1;
+                    lastSlideDirection = direction;
+                    
+                    // Calculate speed based on velocity
+                    const speedMultiplier = Math.min(slideVelocity * SLIDE_ACCELERATION_FACTOR, 2.5);
+                    const moveSpeed = Math.max(MAX_SLIDE_SPEED, MIN_SLIDE_SPEED - (speedMultiplier * 20));
+                    
+                    // Make initial move
+                    currentPiece.move(direction, 0);
+                    
+                    // Provide initial haptic feedback
+                    if (navigator.vibrate) {
+                        navigator.vibrate(20);
+                    }
+                    
+                    // Start continuous sliding
+                    startContinuousSlide(direction, moveSpeed);
+                }
+            }
+            
+            // Handle direction changes during active sliding
+            if (isSlideActive) {
+                const currentDirection = deltaX > 0 ? 1 : -1;
+                const directionChangeDistance = Math.abs(deltaX);
+                
+                // Check if user changed direction significantly
+                if (currentDirection !== lastSlideDirection && directionChangeDistance > SLIDE_DIRECTION_THRESHOLD) {
+                    lastSlideDirection = currentDirection;
+                    
+                    // Update sliding direction and speed
+                    slideDirection = currentDirection;
+                    
+                    // Calculate new speed based on current velocity
+                    const speedMultiplier = Math.min(slideVelocity * SLIDE_ACCELERATION_FACTOR, 2.5);
+                    const newMoveSpeed = Math.max(MAX_SLIDE_SPEED, MIN_SLIDE_SPEED - (speedMultiplier * 20));
+                    
+                    // Restart sliding with new direction and speed
+                    startContinuousSlide(currentDirection, newMoveSpeed);
+                    
+                    // Provide feedback for direction change
+                    if (navigator.vibrate) {
+                        navigator.vibrate(15);
+                    }
+                } else {
+                    // Just update the direction for continuous sliding
+                    slideDirection = currentDirection;
+                    
+                    // Optionally adjust speed based on current velocity
+                    if (slideInterval && slideVelocity > 0.1) {
+                        const speedMultiplier = Math.min(slideVelocity * SLIDE_ACCELERATION_FACTOR, 2.5);
+                        const adjustedSpeed = Math.max(MAX_SLIDE_SPEED, MIN_SLIDE_SPEED - (speedMultiplier * 20));
+                        
+                        // Restart with adjusted speed
+                        clearInterval(slideInterval);
+                        slideInterval = setInterval(() => {
+                            if (gameRunning && !paused && isSlideActive && slideDirection !== 0) {
+                                const moved = currentPiece.move(slideDirection, 0);
+                                if (moved) {
+                                    lastPiecePosition = currentPiece.x;
+                                    if (navigator.vibrate) {
+                                        navigator.vibrate(8);
+                                    }
+                                }
+                            }
+                        }, adjustedSpeed);
+                    }
+                }
+            }
+        });
+        
+        canvas.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            
+            if (!gameRunning || paused) return;
+            
+            const touchDuration = Date.now() - touchStartTime;
+            
+            // Handle two-finger tap for piece flipping
+            if (isTwoFingerTap && e.touches.length === 0) {
+                const twoFingerDuration = Date.now() - twoFingerTapStartTime;
+                if (twoFingerDuration < 300) { // Quick two-finger tap
+                    // Flip piece (rotate counter-clockwise)
+                    currentPiece.rotate(false);
+                    
+                    // Provide haptic feedback if available
+                    if (navigator.vibrate) {
+                        navigator.vibrate([25, 50, 25]); // Different pattern for flip
+                    }
+                }
+                isTwoFingerTap = false;
+                return;
+            }
+            
+            // Clear long press timeout
+            if (touchTimeout) {
+                clearTimeout(touchTimeout);
+                touchTimeout = null;
+            }
+            
+            // Stop fast drop if it was active
+            stopFastDrop();
+            
+            // Stop continuous sliding
+            stopContinuousSlide();
+            
+            // If it wasn't a long press or slide, treat as tap (rotate clockwise)
+            if (!isLongPress && !isSlideActive && touchDuration < 300 && !isTwoFingerTap) {
+                currentPiece.rotate(true);
+                
+                // Provide light haptic feedback if available
+                if (navigator.vibrate) {
+                    navigator.vibrate(25);
+                }
+            }
+            
+            // Reset touch state
+            isLongPress = false;
+            isSlideActive = false;
+            isTwoFingerTap = false;
+            slideDirection = 0;
+            lastSlideDirection = 0;
+            slideVelocity = 0;
+            touchMoveHistory = [];
+        });
+        
+        canvas.addEventListener('touchcancel', (e) => {
+            e.preventDefault();
+            
+            // Clean up on touch cancel
+            if (touchTimeout) {
+                clearTimeout(touchTimeout);
+                touchTimeout = null;
+            }
+            
+            stopFastDrop();
+            stopContinuousSlide();
+            isLongPress = false;
+            isSlideActive = false;
+            slideDirection = 0;
+            lastSlideDirection = 0;
+            slideVelocity = 0;
+            touchMoveHistory = [];
+        });
+        
+        // Prevent context menu on long press
+        canvas.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+        });
+        
+        // Arrow button event listeners
+        const leftArrowButton = document.getElementById('leftArrow');
+        const rightArrowButton = document.getElementById('rightArrow');
+        
+        let arrowHoldInterval = null;
+        let arrowHoldTimeout = null;
+        
+        function startArrowHold(direction) {
+            if (!gameRunning || paused) return;
+            
+            // Initial move
+            currentPiece.move(direction, 0);
+            
+            // Start continuous movement after a short delay
+            arrowHoldTimeout = setTimeout(() => {
+                arrowHoldInterval = setInterval(() => {
+                    if (gameRunning && !paused) {
+                        currentPiece.move(direction, 0);
+                    }
+                }, 85); // Continuous movement speed - faster
+            }, 150); // Delay before continuous movement starts - shorter
+        }
+        
+        function stopArrowHold() {
+            if (arrowHoldTimeout) {
+                clearTimeout(arrowHoldTimeout);
+                arrowHoldTimeout = null;
+            }
+            if (arrowHoldInterval) {
+                clearInterval(arrowHoldInterval);
+                arrowHoldInterval = null;
+            }
+        }
+        
+        // Mouse events for arrow buttons
+        leftArrowButton.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            startArrowHold(-1);
+        });
+        
+        rightArrowButton.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            startArrowHold(1);
+        });
+        
+        ['mouseup', 'mouseleave'].forEach(event => {
+            leftArrowButton.addEventListener(event, stopArrowHold);
+            rightArrowButton.addEventListener(event, stopArrowHold);
+        });
+        
+        // Touch events for arrow buttons (mobile)
+        leftArrowButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            startArrowHold(-1);
+        });
+        
+        rightArrowButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            startArrowHold(1);
+        });
+        
+        ['touchend', 'touchcancel'].forEach(event => {
+            leftArrowButton.addEventListener(event, (e) => {
+                e.preventDefault();
+                stopArrowHold();
+            });
+            rightArrowButton.addEventListener(event, (e) => {
+                e.preventDefault();
+                stopArrowHold();
+            });
+        });
+        
+        // Rotate button event listeners
+        const rotateLeftButton = document.getElementById('rotateLeft');
+        const rotateRightButton = document.getElementById('rotateRight');
+        
+        // Mouse events for rotate buttons
+        rotateLeftButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (gameRunning && !paused) {
+                currentPiece.rotate(false); // Counter-clockwise
+            }
+        });
+        
+        rotateRightButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (gameRunning && !paused) {
+                currentPiece.rotate(true); // Clockwise
+            }
+        });
+        
+        // Touch events for rotate buttons
+        rotateLeftButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (gameRunning && !paused) {
+                currentPiece.rotate(false);
+            }
+        });
+        
+        rotateRightButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (gameRunning && !paused) {
+                currentPiece.rotate(true);
+            }
+        });
+        
+        // Drop button event listeners
+        const dropLeftButton = document.getElementById('dropLeft');
+        const dropRightButton = document.getElementById('dropRight');
+        
+        // Mouse events for drop buttons
+        dropLeftButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (gameRunning && !paused) {
+                if (currentPiece.move(0, 1)) {
+                    score += 1;
+                }
+            }
+        });
+        
+        dropRightButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (gameRunning && !paused) {
+                if (currentPiece.move(0, 1)) {
+                    score += 1;
+                }
+            }
+        });
+        
+        // Touch events for drop buttons
+        dropLeftButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (gameRunning && !paused) {
+                if (currentPiece.move(0, 1)) {
+                    score += 1;
+                }
+            }
+        });
+        
+        dropRightButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (gameRunning && !paused) {
+                if (currentPiece.move(0, 1)) {
+                    score += 1;
+                }
+            }
+        });
+        
+        // Prevent context menu on all buttons
+        [leftArrowButton, rightArrowButton, rotateLeftButton, rotateRightButton, dropLeftButton, dropRightButton].forEach(button => {
+            button.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+            });
+        });
+        
+        updateUI();
+        gameLoop();
+    </script>
+</body>
+</html>

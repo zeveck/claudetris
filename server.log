@@ -1,0 +1,87 @@
+2025-08-21 13:58:58,980 - INFO - Server starting on http://localhost:1919
+2025-08-21 13:58:58,980 - INFO - Serving go.html from D:\LocalDev\ClaudeCode\claudetris
+2025-08-21 13:58:58,980 - INFO - Press Ctrl+C to stop the server
+2025-08-21 14:00:17,029 - INFO - Server starting on http://localhost:1919
+2025-08-21 14:00:17,029 - INFO - Serving go.html from D:\LocalDev\ClaudeCode\claudetris
+2025-08-21 14:00:17,029 - INFO - Press Ctrl+C to stop the server
+2025-08-21 14:04:02,093 - INFO - 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2025-08-21 14:04:02,147 - INFO - 127.0.0.1 - code 404, message File not found
+2025-08-21 14:04:02,147 - INFO - 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2025-08-21 14:25:18,842 - INFO - 127.0.0.1 - code 404, message File not found
+2025-08-21 14:25:19,328 - INFO - 127.0.0.1 - "GET / HTTP/1.1" 404 -
+2025-08-21 17:00:08,591 - INFO - 127.0.0.1 - code 404, message File not found
+2025-08-21 17:00:08,591 - INFO - 127.0.0.1 - "GET / HTTP/1.1" 404 -
+2025-08-21 17:00:08,617 - INFO - 127.0.0.1 - code 404, message File not found
+2025-08-21 17:00:08,617 - INFO - 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2025-08-21 17:00:10,246 - INFO - 127.0.0.1 - code 404, message File not found
+2025-08-21 17:00:10,246 - INFO - 127.0.0.1 - "GET / HTTP/1.1" 404 -
+2025-08-21 17:00:10,548 - INFO - 127.0.0.1 - code 404, message File not found
+2025-08-21 17:00:10,548 - INFO - 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2025-08-21 17:00:11,604 - INFO - 127.0.0.1 - code 404, message File not found
+2025-08-21 17:00:11,604 - INFO - 127.0.0.1 - "GET / HTTP/1.1" 404 -
+2025-08-21 17:00:11,635 - INFO - 127.0.0.1 - code 404, message File not found
+2025-08-21 17:00:11,635 - INFO - 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2025-08-21 17:02:48,121 - INFO - Server starting on http://localhost:1919
+2025-08-21 17:02:48,122 - INFO - Serving tetris.html from D:\LocalDev\ClaudeCode\claudetris
+2025-08-21 17:02:48,122 - INFO - Press Ctrl+C to stop the server
+2025-08-21 17:07:02,220 - INFO - Server starting on http://localhost:1919
+2025-08-21 17:07:02,220 - INFO - Serving tetris.html from D:\LocalDev\ClaudeCode\claudetris
+2025-08-21 17:07:02,220 - INFO - Press Ctrl+C to stop the server
+2025-08-22 22:52:02,559 - INFO - Server starting on http://localhost:1984
+2025-08-22 22:52:02,559 - INFO - Serving tetris.html from D:\LocalDev\ClaudeCode\claudetris
+2025-08-22 22:52:02,559 - INFO - Press Ctrl+C to stop the server
+2025-08-22 22:57:07,348 - INFO - Server starting on http://0.0.0.0:1984
+2025-08-22 22:57:07,349 - INFO - Serving tetris.html from D:\LocalDev\ClaudeCode\claudetris
+2025-08-22 22:57:07,349 - INFO - Press Ctrl+C to stop the server
+2025-08-22 22:57:21,800 - INFO - 192.168.68.108 - code 404, message File not found
+2025-08-22 22:57:21,800 - INFO - 192.168.68.108 - "GET /tetris%20html HTTP/1.1" 404 -
+2025-08-22 22:57:22,030 - INFO - 192.168.68.108 - code 404, message File not found
+2025-08-22 22:57:22,030 - INFO - 192.168.68.108 - "GET /favicon.ico HTTP/1.1" 404 -
+2025-08-22 22:57:28,785 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-22 23:06:36,599 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-22 23:10:14,905 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-22 23:16:57,520 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-22 23:24:23,719 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-22 23:28:41,145 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-22 23:30:36,915 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 304 -
+2025-08-22 23:36:16,875 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 304 -
+2025-08-22 23:44:53,997 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-22 23:44:55,918 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 304 -
+2025-08-22 23:50:32,858 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-22 23:59:21,957 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:00:41,503 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:02:37,732 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:04:11,118 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:05:48,300 - INFO - 192.168.68.74 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:05:48,301 - INFO - 192.168.68.74 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:05:48,301 - INFO - 192.168.68.74 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:07:08,250 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 304 -
+2025-08-23 00:07:21,206 - ERROR - Failed to start server: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2025-08-23 00:07:29,596 - INFO - Multi-threaded server starting on http://127.0.0.1:8080
+2025-08-23 00:07:29,596 - INFO - Serving tetris.html from D:\LocalDev\ClaudeCode\claudetris
+2025-08-23 00:07:29,596 - INFO - Server can now handle multiple concurrent users
+2025-08-23 00:07:29,596 - INFO - Press Ctrl+C to stop the server
+2025-08-23 00:07:29,596 - INFO - Active threads: 1
+2025-08-23 00:07:34,992 - INFO - Thread 77800 handling request from 127.0.0.1: /
+2025-08-23 00:07:35,043 - INFO - Thread 77800 - 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:07:42,170 - INFO - Thread 80508 handling request from 127.0.0.1: /
+2025-08-23 00:07:42,170 - INFO - Thread 80508 - 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:07:42,177 - INFO - Thread 60744 handling request from 127.0.0.1: /
+2025-08-23 00:07:42,177 - INFO - Thread 60744 - 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:07:42,184 - INFO - Thread 73068 handling request from 127.0.0.1: /
+2025-08-23 00:07:42,184 - INFO - Thread 73068 - 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:08:11,139 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 304 -
+2025-08-23 00:08:44,295 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 304 -
+2025-08-23 00:08:44,296 - INFO - 192.168.68.74 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:08:44,582 - INFO - 192.168.68.74 - code 404, message File not found
+2025-08-23 00:08:44,582 - INFO - 192.168.68.74 - "GET /favicon.ico HTTP/1.1" 404 -
+2025-08-23 00:10:33,146 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:11:34,119 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:12:46,505 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:16:11,192 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:16:54,899 - INFO - 192.168.68.108 - "GET / HTTP/1.1" 304 -
+2025-08-23 00:17:59,825 - INFO - 192.168.68.74 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:17:59,826 - INFO - 192.168.68.74 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:17:59,826 - INFO - 192.168.68.74 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:17:59,827 - INFO - 192.168.68.74 - "GET / HTTP/1.1" 200 -
+2025-08-23 00:20:34,922 - ERROR - Failed to start server: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
