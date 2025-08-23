@@ -15,8 +15,16 @@
             font-family: Arial, sans-serif;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             min-height: 100vh;
+            box-sizing: border-box;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                min-height: auto;
+                height: auto;
+            }
         }
         
         @keyframes gradientShift {
@@ -27,10 +35,13 @@
         
         .game-container {
             display: flex;
-            gap: 10px;
+            gap: 20px;
             align-items: flex-start;
             flex-wrap: wrap;
             justify-content: center;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 800px;
         }
         
         canvas {
@@ -44,20 +55,20 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            font-size: 14px;
+            font-size: 18px;
         }
         
         .info-box {
             background: linear-gradient(135deg, rgba(51, 51, 51, 0.9), rgba(68, 68, 68, 0.9));
             border: 1px solid rgba(255, 0, 255, 0.3);
-            padding: 10px;
+            padding: 12px;
             border-radius: 6px;
-            min-width: 120px;
+            min-width: 130px;
             box-shadow: 0 0 15px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(255, 0, 255, 0.1);
         }
         
         .score-display {
-            font-size: 24px;
+            font-size: 28px;
             font-weight: bold;
             background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00);
             background-size: 200% 200%;
@@ -74,12 +85,6 @@
             100% { background-position: 0% 50%; }
         }
         
-        .controls {
-            background: #444;
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 12px;
-        }
         
         @media (min-width: 769px) {
             .arrow-button {
@@ -89,12 +94,12 @@
             }
             
             .left-arrow {
-                left: -70px;
+                left: -100px;
                 top: 25%;
             }
             
             .right-arrow {
-                right: -70px;
+                right: -100px;
                 top: 25%;
             }
             
@@ -105,12 +110,12 @@
             }
             
             .rotate-left {
-                left: -70px;
+                left: -100px;
                 top: 45%;
             }
             
             .rotate-right {
-                right: -70px;
+                right: -100px;
                 top: 45%;
             }
             
@@ -121,12 +126,12 @@
             }
             
             .drop-left {
-                left: -70px;
+                left: -100px;
                 top: 65%;
             }
             
             .drop-right {
-                right: -70px;
+                right: -100px;
                 top: 65%;
             }
         }
@@ -134,12 +139,15 @@
         @media (max-width: 768px) {
             body {
                 padding: 5px;
+                min-height: auto;
+                height: auto;
             }
             
             .game-container {
                 flex-direction: column;
                 align-items: center;
                 gap: 10px;
+                margin-top: 30px;
             }
             
             .info-panel {
@@ -147,34 +155,28 @@
                 flex-wrap: wrap;
                 justify-content: center;
                 gap: 8px;
-                font-size: 12px;
+                font-size: 16px;
             }
             
             .info-box {
-                padding: 8px;
-                min-width: 100px;
+                padding: 10px;
+                min-width: 110px;
                 text-align: center;
             }
             
-            .controls {
-                padding: 8px;
-                font-size: 10px;
-                width: 100%;
-                max-width: 300px;
-                text-align: center;
-            }
             
-            .controls div {
-                display: inline-block;
-                margin: 2px 8px;
+            .reload-button {
+                top: -5px;
+                left: 10px;
+                position: fixed;
+                transform: none;
             }
         }
         
         .reload-button {
-            position: absolute;
-            top: -80px;
-            left: -80px;
-            transform: none;
+            position: fixed;
+            top: 0px;
+            left: 15px;
             background: #4CAF50;
             color: white;
             border: none;
@@ -209,32 +211,24 @@
             
             .game-container {
                 gap: 8px;
+                margin-top: 50px;
             }
             
             .info-panel {
-                font-size: 11px;
+                font-size: 15px;
                 gap: 6px;
             }
             
             .info-box {
-                padding: 6px;
-                min-width: 70px;
-                font-size: 10px;
+                padding: 8px;
+                min-width: 80px;
+                font-size: 12px;
             }
             
-            .controls {
-                font-size: 8px;
-                padding: 4px;
-            }
-            
-            .controls h3 {
-                font-size: 10px;
-                margin-bottom: 4px;
-            }
             
             #tetris {
                 width: 240px;
-                height: 440px;
+                height: 520px;
             }
             
             #next {
@@ -258,44 +252,29 @@
             }
             
             .reload-button {
-                top: -70px;
-                left: -70px;
-                padding: 10px 16px;
-                font-size: 14px;
+                top: -7px;
+                left: 8px;
+                position: fixed;
+                transform: none;
+                padding: 8px 14px;
+                font-size: 12px;
             }
         }
         
         @media (max-width: 320px) {
             #tetris {
                 width: 216px;
-                height: 396px;
+                height: 468px;
             }
             
             .info-box {
-                font-size: 9px;
-                padding: 4px;
-                min-width: 60px;
+                font-size: 13px;
+                padding: 6px;
+                min-width: 70px;
             }
             
-            .controls {
-                font-size: 7px;
-            }
         }
         
-        .controls h3 {
-            margin-top: 0;
-            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
-            background-size: 200% 100%;
-            animation: shimmer 2s linear infinite;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        @keyframes shimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-        }
         
         .game-over {
             position: absolute;
@@ -361,12 +340,12 @@
         }
         
         .left-arrow {
-            left: -60px;
+            left: -100px;
             top: 25%;
         }
         
         .right-arrow {
-            right: -60px;
+            right: -100px;
             top: 25%;
         }
         
@@ -403,13 +382,13 @@
         }
         
         .rotate-left {
-            left: -60px;
+            left: -100px;
             top: 45%;
             transform: translateY(-50%);
         }
         
         .rotate-right {
-            right: -60px;
+            right: -100px;
             top: 45%;
             transform: translateY(-50%);
         }
@@ -461,14 +440,14 @@
         }
         
         .drop-left {
-            left: -60px;
+            left: -100px;
             top: 65%;
             transform: translateY(-50%);
             background: rgba(255, 193, 7, 0.8); /* Keep original yellow for soft drop */
         }
         
         .drop-right {
-            right: -60px;
+            right: -100px;
             top: 65%;
             transform: translateY(-50%);
             background: rgba(255, 87, 34, 0.9); /* Orange-red for hard drop */
@@ -535,14 +514,91 @@
                 font-size: 16px;
             }
         }
+        
+        /* Version and title overlays */
+        .version-number {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: monospace;
+            z-index: 20;
+            pointer-events: none;
+        }
+        
+        .game-title {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            color: #fff;
+            z-index: 20;
+            pointer-events: none;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            background-size: 200% 200%;
+            animation: rainbowTitle 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes rainbowTitle {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @media (max-width: 768px) {
+            .game-title {
+                font-size: 20px;
+                top: 10px;
+                right: 10px;
+                padding: 6px 8px;
+                letter-spacing: 1px;
+            }
+            
+            .version-number {
+                font-size: 10px;
+                bottom: 8px;
+                right: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .game-title {
+                font-size: 16px;
+                top: 8px;
+                right: 8px;
+                padding: 4px 6px;
+                letter-spacing: 1px;
+            }
+            
+            .version-number {
+                font-size: 9px;
+                bottom: 6px;
+                right: 6px;
+            }
+        }
     </style>
 </head>
 <body>
+    <div class="version-number">v0.1.3</div>
+    <div class="game-title">CLAUDETRIS</div>
     <div class="game-container">
         <div style="position: relative; display: inline-block;">
             <button id="reloadButton" class="reload-button">🔄 Reload</button>
             <button id="leftArrow" class="arrow-button left-arrow">‹</button>
-            <canvas id="tetris" width="300" height="550"></canvas>
+            <canvas id="tetris" width="300" height="650"></canvas>
             <button id="rightArrow" class="arrow-button right-arrow">›</button>
             <button id="rotateLeft" class="rotate-button rotate-left">↺</button>
             <button id="rotateRight" class="rotate-button rotate-right">↻</button>
@@ -551,29 +607,13 @@
         </div>
         <div class="info-panel">
             <div class="info-box">
-                <div>Score: <span id="score" class="score-display">0</span></div>
-                <div>Lines: <span id="lines">0</span></div>
+                <div style="margin-bottom: 4px;">Score: <span id="score" class="score-display">0</span></div>
+                <div style="margin-bottom: 4px;">Lines: <span id="lines">0</span></div>
                 <div>Level: <span id="level">1</span></div>
             </div>
             <div class="info-box">
-                <div>Next Piece:</div>
+                <div style="margin-bottom: 8px;">Next Piece:</div>
                 <canvas id="next" width="100" height="100"></canvas>
-            </div>
-            <div class="controls">
-                <h3>Controls</h3>
-                <div>← → Move</div>
-                <div>↓ Soft Drop / Hold Left ↓</div>
-                <div>↑ Q E Rotate</div>
-                <div>Space / Right ⇣ Hard Drop</div>
-                <div>P Pause</div>
-                <div>R Restart</div>
-                <div style="margin-top: 8px; color: #ff6b35;">Touch:</div>
-                <div>1 Tap: Rotate Right</div>
-                <div>2 Tap: Flip Left</div>
-                <div>Hold Left ↓: Soft Drop</div>
-                <div>Tap Right ⇣: Hard Drop</div>
-                <div>Slide ← →: Continuous Move</div>
-                <div style="margin-top: 4px; font-size: 10px; color: #ccc;">Slide back & forth without lifting finger</div>
             </div>
         </div>
     </div>
@@ -592,7 +632,7 @@
         const nextCtx = nextCanvas.getContext('2d');
         
         const BOARD_WIDTH = 12;
-        const BOARD_HEIGHT = 22;
+        const BOARD_HEIGHT = 26;
         const BLOCK_SIZE = 25;
         
         let board = Array(BOARD_HEIGHT).fill().map(() => Array(BOARD_WIDTH).fill(0));
@@ -1412,7 +1452,7 @@
         function spawnNewPiece() {
             currentPiece = nextPiece;
             nextPiece = new Piece(pieces[Math.floor(Math.random() * pieces.length)]);
-            currentPiece.x = 4; // Center pieces on the wider board
+            currentPiece.x = 4; // Center pieces on the board
             currentPiece.y = 0;
             pieceSpawnTime = Date.now(); // Record spawn time for protection
             
