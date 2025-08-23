@@ -8,13 +8,21 @@
         body {
             margin: 0;
             padding: 10px;
-            background: #222;
+            background: linear-gradient(-45deg, #1a0033, #000066, #003366, #001a33);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
             color: #fff;
             font-family: Arial, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
         
         .game-container {
@@ -26,8 +34,10 @@
         }
         
         canvas {
-            border: 2px solid #fff;
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff) 1;
             background: #000;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1);
         }
         
         .info-panel {
@@ -38,17 +48,30 @@
         }
         
         .info-box {
-            background: #333;
+            background: linear-gradient(135deg, rgba(51, 51, 51, 0.9), rgba(68, 68, 68, 0.9));
+            border: 1px solid rgba(255, 0, 255, 0.3);
             padding: 10px;
             border-radius: 6px;
             min-width: 120px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(255, 0, 255, 0.1);
         }
         
         .score-display {
             font-size: 24px;
             font-weight: bold;
-            color: #ff6b35;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00);
+            background-size: 200% 200%;
+            animation: rainbowText 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+        
+        @keyframes rainbowText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
         
         .controls {
@@ -147,6 +170,38 @@
             }
         }
         
+        .reload-button {
+            position: absolute;
+            top: -80px;
+            left: -80px;
+            transform: none;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 15;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .reload-button:hover {
+            background: #45a049;
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+        
+        .reload-button:active {
+            transform: scale(0.95);
+            background: #3e8e41;
+        }
+        
         @media (max-width: 480px) {
             body {
                 padding: 2px;
@@ -201,6 +256,13 @@
                 padding: 8px 16px;
                 font-size: 14px;
             }
+            
+            .reload-button {
+                top: -70px;
+                left: -70px;
+                padding: 10px 16px;
+                font-size: 14px;
+            }
         }
         
         @media (max-width: 320px) {
@@ -222,7 +284,17 @@
         
         .controls h3 {
             margin-top: 0;
-            color: #ff6b35;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            background-size: 200% 100%;
+            animation: shimmer 2s linear infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
         }
         
         .game-over {
@@ -364,26 +436,43 @@
         }
         
         .drop-button:hover {
-            background: rgba(255, 193, 7, 1);
             transform: scale(1.1);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
         }
         
+        .drop-left:hover {
+            background: rgba(255, 193, 7, 1);
+        }
+        
+        .drop-right:hover {
+            background: rgba(255, 87, 34, 1);
+        }
+        
         .drop-button:active {
             transform: scale(0.95);
+        }
+        
+        .drop-left:active {
             background: rgba(255, 152, 0, 1);
+        }
+        
+        .drop-right:active {
+            background: rgba(244, 67, 54, 1);
         }
         
         .drop-left {
             left: -60px;
             top: 65%;
             transform: translateY(-50%);
+            background: rgba(255, 193, 7, 0.8); /* Keep original yellow for soft drop */
         }
         
         .drop-right {
             right: -60px;
             top: 65%;
             transform: translateY(-50%);
+            background: rgba(255, 87, 34, 0.9); /* Orange-red for hard drop */
+            font-size: 20px; /* Slightly smaller to accommodate different symbol */
         }
         
         @media (max-width: 480px) {
@@ -435,12 +524,15 @@
                 left: -50px;
                 top: 65%;
                 transform: translateY(-50%);
+                background: rgba(255, 193, 7, 0.8);
             }
             
             .drop-right {
                 right: -50px;
                 top: 65%;
                 transform: translateY(-50%);
+                background: rgba(255, 87, 34, 0.9);
+                font-size: 16px;
             }
         }
     </style>
@@ -448,13 +540,14 @@
 <body>
     <div class="game-container">
         <div style="position: relative; display: inline-block;">
+            <button id="reloadButton" class="reload-button">🔄 Reload</button>
             <button id="leftArrow" class="arrow-button left-arrow">‹</button>
             <canvas id="tetris" width="300" height="550"></canvas>
             <button id="rightArrow" class="arrow-button right-arrow">›</button>
             <button id="rotateLeft" class="rotate-button rotate-left">↺</button>
             <button id="rotateRight" class="rotate-button rotate-right">↻</button>
-            <button id="dropLeft" class="drop-button drop-left">↓</button>
-            <button id="dropRight" class="drop-button drop-right">↓</button>
+            <button id="dropLeft" class="drop-button drop-left" title="Hold to soft drop">↓</button>
+            <button id="dropRight" class="drop-button drop-right" title="Tap for hard drop">⇣</button>
         </div>
         <div class="info-panel">
             <div class="info-box">
@@ -469,15 +562,16 @@
             <div class="controls">
                 <h3>Controls</h3>
                 <div>← → Move</div>
-                <div>↓ Soft Drop</div>
+                <div>↓ Soft Drop / Hold Left ↓</div>
                 <div>↑ Q E Rotate</div>
-                <div>Space Hard Drop</div>
+                <div>Space / Right ⇣ Hard Drop</div>
                 <div>P Pause</div>
                 <div>R Restart</div>
                 <div style="margin-top: 8px; color: #ff6b35;">Touch:</div>
                 <div>1 Tap: Rotate Right</div>
                 <div>2 Tap: Flip Left</div>
-                <div>Hold: Fast Drop</div>
+                <div>Hold Left ↓: Soft Drop</div>
+                <div>Tap Right ⇣: Hard Drop</div>
                 <div>Slide ← →: Continuous Move</div>
                 <div style="margin-top: 4px; font-size: 10px; color: #ccc;">Slide back & forth without lifting finger</div>
             </div>
@@ -590,6 +684,18 @@
             ]
         ];
         
+        // Rainbow color schemes for different pieces
+        const rainbowColors = [
+            null,
+            ['#ff0080', '#00ffff', '#8000ff'], // I - pink to cyan to purple
+            ['#ffff00', '#ff8000', '#ff0040'], // O - yellow to orange to red
+            ['#ff00ff', '#8000ff', '#0080ff'], // T - magenta to purple to blue
+            ['#00ff00', '#80ff00', '#ffff00'], // S - green to lime to yellow
+            ['#ff0000', '#ff8000', '#ffff00'], // Z - red to orange to yellow
+            ['#0080ff', '#0040ff', '#8000ff'], // J - blue gradient
+            ['#ff8000', '#ff4000', '#ff0080']  // L - orange to pink
+        ];
+        
         const colors = [
             null,
             '#00ffff', // I - bright cyan
@@ -601,17 +707,22 @@
             '#ff8c00'  // L - dark orange
         ];
         
-        // Gradient colors for special effects
+        // Enhanced rainbow gradient colors for special effects
         const gradientColors = [
             null,
-            ['#00ffff', '#00bfff'], // I - cyan to deep sky blue
-            ['#ffff00', '#ffd700'], // O - yellow to gold
-            ['#ff00ff', '#8a2be2'], // T - magenta to blue violet
-            ['#00ff00', '#32cd32'], // S - lime to lime green
-            ['#ff0000', '#dc143c'], // Z - red to crimson
-            ['#4169e1', '#191970'], // J - royal blue to midnight blue
-            ['#ff8c00', '#ff4500']  // L - dark orange to orange red
+            ['#ff0080', '#00ffff', '#8000ff'], // I - pink to cyan to purple
+            ['#ffff00', '#ff8000', '#ff0040'], // O - yellow to orange to red
+            ['#ff00ff', '#8000ff', '#0080ff'], // T - magenta to purple to blue
+            ['#00ff00', '#80ff00', '#ffff00'], // S - green to lime to yellow
+            ['#ff0000', '#ff8000', '#ffff00'], // Z - red to orange to yellow
+            ['#0080ff', '#0040ff', '#8000ff'], // J - blue gradient
+            ['#ff8000', '#ff4000', '#ff0080']  // L - orange to pink
         ];
+        
+        // Sparkle and glimmer effects
+        let sparkleParticles = [];
+        let animationTime = 0;
+        let rainbowOffset = 0;
         
         // Particle system for effects
         let particles = [];
@@ -619,6 +730,23 @@
         let lineFlashRows = [];
         let tetrisFlashTimer = 0;
         let isTetrisEffect = false;
+        
+        // Sparkle particle system
+        function createSparkleParticle(x, y) {
+            const sparkleTypes = ['sparkle', 'rainbow', 'star'];
+            const type = sparkleTypes[Math.floor(Math.random() * sparkleTypes.length)];
+            const sparkle = new Particle(x, y, '#ffffff', type);
+            sparkle.vx = (Math.random() - 0.5) * 4;
+            sparkle.vy = (Math.random() - 0.5) * 4 - 1;
+            sparkle.decay = Math.random() * 0.03 + 0.02;
+            sparkle.size = Math.random() * 2 + 1;
+            sparkleParticles.push(sparkle);
+            
+            // Limit sparkle particles to prevent performance issues
+            if (sparkleParticles.length > 50) {
+                sparkleParticles.splice(0, 10);
+            }
+        }
         
         class Particle {
             constructor(x, y, color, type = 'spark') {
@@ -631,6 +759,9 @@
                 this.decay = Math.random() * 0.02 + 0.01;
                 this.size = Math.random() * 3 + 2;
                 this.type = type;
+                this.hue = Math.random() * 360; // For rainbow sparkles
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.2;
             }
             
             update() {
@@ -640,18 +771,36 @@
                 this.vx *= 0.98; // air resistance
                 this.life -= this.decay;
                 this.size *= 0.99;
+                this.hue = (this.hue + 2) % 360; // Rotate through rainbow
+                this.rotation += this.rotationSpeed;
             }
             
             draw() {
                 ctx.save();
                 ctx.globalAlpha = this.life;
-                ctx.fillStyle = this.color;
                 
-                if (this.type === 'star') {
+                if (this.type === 'rainbow' || this.type === 'sparkle') {
+                    // Use rainbow HSL color
+                    ctx.fillStyle = `hsl(${this.hue}, 100%, ${60 + Math.sin(animationTime * 0.1 + this.x * 0.01) * 20}%)`;
+                } else {
+                    ctx.fillStyle = this.color;
+                }
+                
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                
+                if (this.type === 'star' || this.type === 'sparkle') {
                     this.drawStar();
+                } else if (this.type === 'rainbow') {
+                    this.drawRainbowSpark();
                 } else {
                     ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Add glow effect
+                    ctx.shadowBlur = this.size * 2;
+                    ctx.shadowColor = ctx.fillStyle;
                     ctx.fill();
                 }
                 
@@ -666,17 +815,40 @@
                 let rot = Math.PI / 2 * 3;
                 const step = Math.PI / spikes;
                 
-                ctx.moveTo(this.x, this.y - outerRadius);
+                ctx.moveTo(0, -outerRadius);
                 
                 for (let i = 0; i < spikes; i++) {
-                    ctx.lineTo(this.x + Math.cos(rot) * outerRadius, this.y + Math.sin(rot) * outerRadius);
+                    ctx.lineTo(Math.cos(rot) * outerRadius, Math.sin(rot) * outerRadius);
                     rot += step;
-                    ctx.lineTo(this.x + Math.cos(rot) * innerRadius, this.y + Math.sin(rot) * innerRadius);
+                    ctx.lineTo(Math.cos(rot) * innerRadius, Math.sin(rot) * innerRadius);
                     rot += step;
                 }
                 
-                ctx.lineTo(this.x, this.y - outerRadius);
+                ctx.lineTo(0, -outerRadius);
                 ctx.closePath();
+                ctx.fill();
+                
+                // Add glow effect for stars
+                ctx.shadowBlur = this.size * 3;
+                ctx.shadowColor = ctx.fillStyle;
+                ctx.fill();
+            }
+            
+            drawRainbowSpark() {
+                // Create multi-colored spark
+                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+                gradient.addColorStop(0, `hsl(${this.hue}, 100%, 80%)`);
+                gradient.addColorStop(0.5, `hsl(${(this.hue + 120) % 360}, 100%, 60%)`);
+                gradient.addColorStop(1, `hsl(${(this.hue + 240) % 360}, 100%, 40%)`);
+                
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Add intense glow
+                ctx.shadowBlur = this.size * 4;
+                ctx.shadowColor = `hsl(${this.hue}, 100%, 70%)`;
                 ctx.fill();
             }
             
@@ -846,9 +1018,21 @@
                 const blockY = y * BLOCK_SIZE;
                 
                 if (isFlashing && flashIntensity > 0) {
-                    // Create flashing effect with white overlay
+                    // Create flashing effect with rainbow overlay
                     context.save();
-                    context.fillStyle = color;
+                    const colorIndex = colors.indexOf(color);
+                    if (colorIndex > 0 && rainbowColors[colorIndex]) {
+                        const gradient = context.createRadialGradient(
+                            blockX + BLOCK_SIZE/2, blockY + BLOCK_SIZE/2, 0,
+                            blockX + BLOCK_SIZE/2, blockY + BLOCK_SIZE/2, BLOCK_SIZE
+                        );
+                        gradient.addColorStop(0, rainbowColors[colorIndex][0]);
+                        gradient.addColorStop(0.5, rainbowColors[colorIndex][1]);
+                        gradient.addColorStop(1, rainbowColors[colorIndex][2]);
+                        context.fillStyle = gradient;
+                    } else {
+                        context.fillStyle = color;
+                    }
                     context.fillRect(blockX, blockY, BLOCK_SIZE, BLOCK_SIZE);
                     
                     context.globalAlpha = flashIntensity;
@@ -856,37 +1040,79 @@
                     context.fillRect(blockX, blockY, BLOCK_SIZE, BLOCK_SIZE);
                     context.restore();
                 } else {
-                    // Enhanced gradient rendering for normal blocks
+                    // Rainbow gradient rendering for all blocks
                     const colorIndex = colors.indexOf(color);
-                    if (colorIndex > 0 && gradientColors[colorIndex]) {
+                    if (colorIndex > 0 && rainbowColors[colorIndex]) {
+                        // Create animated rainbow gradient
+                        const time = animationTime * 0.01;
                         const gradient = context.createLinearGradient(
-                            blockX, blockY, blockX + BLOCK_SIZE, blockY + BLOCK_SIZE
+                            blockX + Math.sin(time + x * 0.5) * 5, 
+                            blockY + Math.cos(time + y * 0.5) * 5, 
+                            blockX + BLOCK_SIZE + Math.sin(time + x * 0.5) * 5, 
+                            blockY + BLOCK_SIZE + Math.cos(time + y * 0.5) * 5
                         );
-                        gradient.addColorStop(0, gradientColors[colorIndex][0]);
-                        gradient.addColorStop(1, gradientColors[colorIndex][1]);
+                        
+                        const colors = rainbowColors[colorIndex];
+                        const offset = (Math.sin(time + x * 0.3 + y * 0.3) + 1) * 0.5;
+                        
+                        gradient.addColorStop(0, colors[0]);
+                        gradient.addColorStop(0.5 + offset * 0.3, colors[1]);
+                        gradient.addColorStop(1, colors[2]);
+                        
                         context.fillStyle = gradient;
                     } else {
                         context.fillStyle = color;
                     }
                     context.fillRect(blockX, blockY, BLOCK_SIZE, BLOCK_SIZE);
                     
-                    // Add subtle highlight
+                    // Add animated glimmer highlight
                     context.save();
-                    context.globalAlpha = 0.3;
-                    context.fillStyle = '#ffffff';
-                    context.fillRect(blockX + 1, blockY + 1, BLOCK_SIZE - 8, BLOCK_SIZE - 8);
+                    const glimmerIntensity = (Math.sin(animationTime * 0.05 + x * 0.5 + y * 0.3) + 1) * 0.2 + 0.1;
+                    context.globalAlpha = glimmerIntensity;
+                    
+                    // Create moving glimmer effect
+                    const glimmerGradient = context.createLinearGradient(
+                        blockX + Math.sin(animationTime * 0.03) * BLOCK_SIZE,
+                        blockY + Math.cos(animationTime * 0.03) * BLOCK_SIZE,
+                        blockX + BLOCK_SIZE + Math.sin(animationTime * 0.03) * BLOCK_SIZE,
+                        blockY + BLOCK_SIZE + Math.cos(animationTime * 0.03) * BLOCK_SIZE
+                    );
+                    glimmerGradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                    glimmerGradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.8)');
+                    glimmerGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    
+                    context.fillStyle = glimmerGradient;
+                    context.fillRect(blockX + 2, blockY + 2, BLOCK_SIZE - 4, BLOCK_SIZE - 4);
                     context.restore();
+                    
+                    // Add sparkle particles occasionally
+                    if (Math.random() < 0.005) { // 0.5% chance per frame
+                        createSparkleParticle(blockX + Math.random() * BLOCK_SIZE, blockY + Math.random() * BLOCK_SIZE);
+                    }
                 }
                 
-                // Enhanced border
-                context.strokeStyle = isFlashing ? '#ffffff' : '#222';
-                context.lineWidth = isFlashing ? 2 : 1;
+                // Enhanced rainbow border
+                context.save();
+                if (isFlashing) {
+                    context.strokeStyle = '#ffffff';
+                    context.lineWidth = 2;
+                } else {
+                    // Rainbow border
+                    const borderGradient = context.createLinearGradient(blockX, blockY, blockX + BLOCK_SIZE, blockY + BLOCK_SIZE);
+                    const hue = (animationTime * 0.5 + x * 30 + y * 30) % 360;
+                    borderGradient.addColorStop(0, `hsl(${hue}, 100%, 60%)`);
+                    borderGradient.addColorStop(1, `hsl(${(hue + 120) % 360}, 100%, 60%)`);
+                    context.strokeStyle = borderGradient;
+                    context.lineWidth = 1.5;
+                }
                 context.strokeRect(blockX, blockY, BLOCK_SIZE, BLOCK_SIZE);
+                context.restore();
             }
         }
         
         function drawBoard() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // Animated rainbow background
+            drawRainbowBackground();
             
             // Calculate flash intensity for line clearing effects
             let flashIntensity = 0;
@@ -897,17 +1123,25 @@
             // Special Tetris effect background
             if (isTetrisEffect && tetrisFlashTimer > 0) {
                 ctx.save();
-                const tetrisIntensity = Math.sin(tetrisFlashTimer * 0.3) * 0.2 + 0.1;
+                const tetrisIntensity = Math.sin(tetrisFlashTimer * 0.3) * 0.3 + 0.2;
                 ctx.globalAlpha = tetrisIntensity;
                 const gradient = ctx.createRadialGradient(
                     canvas.width / 2, canvas.height / 2, 0,
                     canvas.width / 2, canvas.height / 2, canvas.width
                 );
-                gradient.addColorStop(0, '#ff00ff');
-                gradient.addColorStop(1, '#4169e1');
+                gradient.addColorStop(0, `hsl(${(animationTime * 0.5) % 360}, 100%, 70%)`);
+                gradient.addColorStop(0.5, `hsl(${(animationTime * 0.5 + 120) % 360}, 100%, 50%)`);
+                gradient.addColorStop(1, `hsl(${(animationTime * 0.5 + 240) % 360}, 100%, 30%)`);
                 ctx.fillStyle = gradient;
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.restore();
+                
+                // Add extra sparkles during Tetris effect
+                if (Math.random() < 0.3) {
+                    for (let i = 0; i < 5; i++) {
+                        createSparkleParticle(Math.random() * canvas.width, Math.random() * canvas.height);
+                    }
+                }
             }
             
             for (let y = 0; y < BOARD_HEIGHT; y++) {
@@ -922,42 +1156,127 @@
             drawParticles();
         }
         
+        function drawRainbowBackground() {
+            ctx.save();
+            
+            // Create subtle animated rainbow background
+            const gradient = ctx.createLinearGradient(
+                Math.sin(animationTime * 0.002) * 50, 
+                Math.cos(animationTime * 0.002) * 50,
+                canvas.width + Math.sin(animationTime * 0.002) * 50, 
+                canvas.height + Math.cos(animationTime * 0.002) * 50
+            );
+            
+            const time = animationTime * 0.01;
+            gradient.addColorStop(0, `hsla(${(time * 20) % 360}, 30%, 10%, 0.3)`);
+            gradient.addColorStop(0.25, `hsla(${(time * 20 + 90) % 360}, 30%, 10%, 0.2)`);
+            gradient.addColorStop(0.5, `hsla(${(time * 20 + 180) % 360}, 30%, 10%, 0.3)`);
+            gradient.addColorStop(0.75, `hsla(${(time * 20 + 270) % 360}, 30%, 10%, 0.2)`);
+            gradient.addColorStop(1, `hsla(${(time * 20 + 360) % 360}, 30%, 10%, 0.3)`);
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Add subtle moving stars in background
+            ctx.globalAlpha = 0.3;
+            for (let i = 0; i < 3; i++) {
+                const x = (animationTime * 0.1 + i * 100) % (canvas.width + 20);
+                const y = 50 + Math.sin(animationTime * 0.01 + i) * 30;
+                const size = 2 + Math.sin(animationTime * 0.05 + i) * 1;
+                
+                ctx.fillStyle = `hsl(${(animationTime * 0.5 + i * 120) % 360}, 100%, 80%)`;
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            ctx.restore();
+        }
+        
         function updateParticles() {
+            // Update main particles
             for (let i = particles.length - 1; i >= 0; i--) {
                 particles[i].update();
                 if (particles[i].isDead()) {
                     particles.splice(i, 1);
                 }
             }
+            
+            // Update sparkle particles
+            for (let i = sparkleParticles.length - 1; i >= 0; i--) {
+                sparkleParticles[i].update();
+                if (sparkleParticles[i].isDead()) {
+                    sparkleParticles.splice(i, 1);
+                }
+            }
         }
         
         function drawParticles() {
             particles.forEach(particle => particle.draw());
+            sparkleParticles.forEach(particle => particle.draw());
         }
         
         function createLineParticles(rowY, isTetris = false) {
             for (let x = 0; x < BOARD_WIDTH; x++) {
                 if (board[rowY][x] !== 0) {
                     const color = colors[board[rowY][x]];
-                    const particleCount = isTetris ? 8 : 4;
+                    const particleCount = isTetris ? 12 : 6;
                     
                     for (let i = 0; i < particleCount; i++) {
                         const particleX = x * BLOCK_SIZE + BLOCK_SIZE / 2 + (Math.random() - 0.5) * BLOCK_SIZE;
                         const particleY = rowY * BLOCK_SIZE + BLOCK_SIZE / 2 + (Math.random() - 0.5) * BLOCK_SIZE;
-                        const particleType = isTetris && Math.random() < 0.3 ? 'star' : 'spark';
-                        particles.push(new Particle(particleX, particleY, color, particleType));
+                        const particleTypes = ['rainbow', 'sparkle', 'star'];
+                        const particleType = particleTypes[Math.floor(Math.random() * particleTypes.length)];
+                        const particle = new Particle(particleX, particleY, color, particleType);
+                        
+                        // Make particles more explosive for rainbow effect
+                        particle.vx = (Math.random() - 0.5) * 12;
+                        particle.vy = (Math.random() - 0.5) * 12 - 3;
+                        particle.size = Math.random() * 4 + 2;
+                        
+                        particles.push(particle);
                     }
                 }
             }
             
-            // Add extra sparkle effects for Tetris
+            // Add extra rainbow sparkle effects for Tetris
             if (isTetris) {
-                for (let i = 0; i < 20; i++) {
+                for (let i = 0; i < 30; i++) {
                     const sparkleX = Math.random() * canvas.width;
-                    const sparkleY = rowY * BLOCK_SIZE + (Math.random() - 0.5) * BLOCK_SIZE * 2;
-                    const sparkleColors = ['#ffff00', '#ff00ff', '#00ffff', '#ffffff'];
-                    const sparkleColor = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
-                    particles.push(new Particle(sparkleX, sparkleY, sparkleColor, 'star'));
+                    const sparkleY = rowY * BLOCK_SIZE + (Math.random() - 0.5) * BLOCK_SIZE * 3;
+                    const particle = new Particle(sparkleX, sparkleY, '#ffffff', 'rainbow');
+                    particle.vx = (Math.random() - 0.5) * 15;
+                    particle.vy = (Math.random() - 0.5) * 15 - 5;
+                    particle.size = Math.random() * 5 + 3;
+                    particles.push(particle);
+                }
+            }
+        }
+        
+        // Create rainbow burst effect when pieces land
+        function createLandingEffect(piece) {
+            for (let y = 0; y < piece.shape.length; y++) {
+                for (let x = 0; x < piece.shape[y].length; x++) {
+                    if (piece.shape[y][x] !== 0) {
+                        const blockX = (piece.x + x) * BLOCK_SIZE + BLOCK_SIZE / 2;
+                        const blockY = (piece.y + y) * BLOCK_SIZE + BLOCK_SIZE / 2;
+                        
+                        // Create rainbow burst from each block
+                        for (let i = 0; i < 8; i++) {
+                            const angle = (Math.PI * 2 * i) / 8;
+                            const particle = new Particle(blockX, blockY, '#ffffff', 'rainbow');
+                            particle.vx = Math.cos(angle) * (Math.random() * 6 + 4);
+                            particle.vy = Math.sin(angle) * (Math.random() * 6 + 4);
+                            particle.size = Math.random() * 3 + 1;
+                            particle.decay = Math.random() * 0.02 + 0.03;
+                            particles.push(particle);
+                        }
+                        
+                        // Add some sparkle particles
+                        for (let i = 0; i < 5; i++) {
+                            createSparkleParticle(blockX + (Math.random() - 0.5) * BLOCK_SIZE, blockY + (Math.random() - 0.5) * BLOCK_SIZE);
+                        }
+                    }
                 }
             }
         }
@@ -1008,6 +1327,9 @@
             
             // Play landing sound immediately
             setTimeout(() => playDropSound(), 0);
+            
+            // Create landing particle effect before placing piece
+            createLandingEffect(currentPiece);
             
             for (let y = 0; y < currentPiece.shape.length; y++) {
                 for (let x = 0; x < currentPiece.shape[y].length; x++) {
@@ -1164,6 +1486,9 @@
             const deltaTime = time - lastTime;
             lastTime = time;
             
+            // Always update animation time for background effects
+            animationTime += deltaTime * 0.1;
+            
             if (!paused) {
                 dropCounter += deltaTime;
                 
@@ -1184,6 +1509,14 @@
                         placePiece();
                     }
                     dropCounter = 0;
+                }
+                
+                // Occasionally add ambient sparkles
+                if (Math.random() < 0.01) {
+                    createSparkleParticle(
+                        Math.random() * canvas.width, 
+                        Math.random() * canvas.height * 0.3
+                    );
                 }
                 
                 drawBoard();
@@ -1524,8 +1857,13 @@
             // Stop continuous sliding
             stopContinuousSlide();
             
-            // If it wasn't a long press or slide, treat as tap (rotate clockwise)
-            if (!isLongPress && !isSlideActive && touchDuration < 300 && !isTwoFingerTap) {
+            // Calculate total movement distance to prevent accidental rotation on small slides
+            const totalDeltaX = Math.abs(touchCurrentX - touchStartX);
+            const totalDeltaY = Math.abs(touchCurrentY - touchStartY);
+            const totalMovement = Math.sqrt(totalDeltaX * totalDeltaX + totalDeltaY * totalDeltaY);
+            
+            // Only rotate if it's a genuine tap (very small movement threshold)
+            if (!isLongPress && !isSlideActive && touchDuration < 300 && !isTwoFingerTap && totalMovement < 8) {
                 currentPiece.rotate(true);
                 
                 // Provide light haptic feedback if available
@@ -1678,46 +2016,96 @@
         const dropLeftButton = document.getElementById('dropLeft');
         const dropRightButton = document.getElementById('dropRight');
         
-        // Mouse events for drop buttons
-        dropLeftButton.addEventListener('click', (e) => {
-            e.preventDefault();
-            if (gameRunning && !paused) {
-                if (currentPiece.move(0, 1)) {
-                    score += 1;
-                }
+        let dropHoldInterval = null;
+        let dropHoldTimeout = null;
+        
+        function startDropHold() {
+            if (!gameRunning || paused) return;
+            
+            // Initial move
+            if (currentPiece.move(0, 1)) {
+                score += 1;
             }
+            
+            // Start continuous movement after a short delay
+            dropHoldTimeout = setTimeout(() => {
+                dropHoldInterval = setInterval(() => {
+                    if (gameRunning && !paused) {
+                        if (currentPiece.move(0, 1)) {
+                            score += 1;
+                        }
+                    }
+                }, 120); // Continuous drop speed - moderate
+            }, 200); // Delay before continuous movement starts
+        }
+        
+        function stopDropHold() {
+            if (dropHoldTimeout) {
+                clearTimeout(dropHoldTimeout);
+                dropHoldTimeout = null;
+            }
+            if (dropHoldInterval) {
+                clearInterval(dropHoldInterval);
+                dropHoldInterval = null;
+            }
+        }
+        
+        // LEFT DROP BUTTON - Step down as you hold (soft drop)
+        // Mouse events
+        dropLeftButton.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            startDropHold();
         });
         
+        ['mouseup', 'mouseleave'].forEach(event => {
+            dropLeftButton.addEventListener(event, stopDropHold);
+        });
+        
+        // Touch events
+        dropLeftButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            startDropHold();
+        });
+        
+        ['touchend', 'touchcancel'].forEach(event => {
+            dropLeftButton.addEventListener(event, (e) => {
+                e.preventDefault();
+                stopDropHold();
+            });
+        });
+        
+        // RIGHT DROP BUTTON - Immediate hard drop
+        // Mouse events
         dropRightButton.addEventListener('click', (e) => {
             e.preventDefault();
             if (gameRunning && !paused) {
-                if (currentPiece.move(0, 1)) {
-                    score += 1;
-                }
+                hardDrop(); // Immediate hard drop
             }
         });
         
-        // Touch events for drop buttons
-        dropLeftButton.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            if (gameRunning && !paused) {
-                if (currentPiece.move(0, 1)) {
-                    score += 1;
-                }
-            }
-        });
-        
+        // Touch events  
         dropRightButton.addEventListener('touchstart', (e) => {
             e.preventDefault();
             if (gameRunning && !paused) {
-                if (currentPiece.move(0, 1)) {
-                    score += 1;
-                }
+                hardDrop(); // Immediate hard drop
             }
         });
         
+        // Reload button event listener
+        const reloadButton = document.getElementById('reloadButton');
+        
+        reloadButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            location.reload();
+        });
+        
+        reloadButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            location.reload();
+        });
+        
         // Prevent context menu on all buttons
-        [leftArrowButton, rightArrowButton, rotateLeftButton, rotateRightButton, dropLeftButton, dropRightButton].forEach(button => {
+        [leftArrowButton, rightArrowButton, rotateLeftButton, rotateRightButton, dropLeftButton, dropRightButton, reloadButton].forEach(button => {
             button.addEventListener('contextmenu', (e) => {
                 e.preventDefault();
             });
